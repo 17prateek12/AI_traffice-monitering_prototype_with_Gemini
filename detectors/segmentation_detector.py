@@ -1,9 +1,14 @@
+import os
+import torch
 from ultralytics import YOLO
 
 class SegmentationDetector:
     def __init__(self):
-        self.model = YOLO("yolo11n-seg.pt")
+        root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        weights_path = os.path.join(root_dir, "yolo11n-seg.pt")
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = YOLO(weights_path)
 
     def segment(self,image_path):
-        results = self.model(image_path)
+        results = self.model(image_path, device=self.device)
         return results

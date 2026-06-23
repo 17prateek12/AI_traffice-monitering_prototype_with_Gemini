@@ -39,7 +39,7 @@ from preprocessing.preprocess_pipeline import (
 )
 
 
-IMAGE_PATH = "data/input/test3.jpg"
+IMAGE_PATH = "data/input/test2.jpg"
 
 PROCESSED_PATH = (
     "data/processed/processed.jpg"

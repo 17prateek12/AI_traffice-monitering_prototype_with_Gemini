@@ -1,15 +1,21 @@
+import os
 from ultralytics import YOLO
 
+
+import torch
 
 class RoadAnalyzer:
 
     def __init__(self):
+        root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+        weights_path = os.path.join(root_dir, "yolo11n.pt")
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.model = YOLO(weights_path)
 
-        self.model = YOLO("yolo11n.pt")
 
     def analyze(self, image_path):
 
-        results = self.model(image_path)
+        results = self.model(image_path, device=self.device)
 
         result = results[0]
 

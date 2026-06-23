@@ -70,3 +70,31 @@ Return ONLY valid JSON in this exact format:
             image_path,
             prompt
         )
+
+    def analyze_startup(self, image_path):
+        prompt = """
+You are an intelligent traffic scene analyzer.
+Analyze this traffic scene image to extract key static infrastructure properties that will remain constant throughout the video session.
+
+Determine:
+1. Road geometry/type (e.g. straight_road, intersection, t_junction, unknown).
+2. Presence of a stop-line. If present, estimate its vertical position (Y coordinate) as a normalized value between 0.0 (top of image) and 1.0 (bottom of image).
+3. Presence of a traffic signal/light. If present, estimate its normalized bounding box [ymin, xmin, ymax, xmax] (all values between 0.0 and 1.0).
+
+Return ONLY valid JSON in this exact format:
+{
+  "road_type": "straight_road/intersection/t_junction/unknown",
+  "road_type_confidence": 0.0,
+  "stop_line_present": false,
+  "stop_line_y": null,
+  "traffic_light_present": false,
+  "traffic_light_bbox": null,
+  "lane_count": 0,
+  "zebra_crossing_present": false,
+  "footpath_present": false
+}
+"""
+        return self.reasoner.analyze(
+            image_path,
+            prompt
+        )

@@ -79,6 +79,28 @@ Format:
 
         return result
 
+    def analyze_crop(self, crop_image_path, vehicle_type, target_violation):
+        """
+        Given a cropped region containing a person on a vehicle, determine if the target violation
+        is present.
+        """
+        prompt = f"""
+You are an expert traffic violation officer.
+Inspect this cropped image region of a person in/on a vehicle (Vehicle Type: {vehicle_type}).
+Determine if the following violation is occurring: "{target_violation}".
+
+Provide your analysis based only on what is clearly visible in this crop. Do not speculate or guess.
+
+Return ONLY valid JSON in this exact format:
+{{
+  "violation_detected": false,
+  "confidence": 0.0,
+  "reasoning": "Explain what is visible in the crop that supports this decision."
+}}
+"""
+        return self.reasoner.analyze(crop_image_path, prompt)
+
+
 # import json
 
 

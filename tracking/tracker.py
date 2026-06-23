@@ -11,7 +11,8 @@ class VehicleTracker:
 
     def update(
         self,
-        detections
+        detections,
+        frame=None
     ):
 
         tracks_input = []
@@ -39,8 +40,10 @@ class VehicleTracker:
             )
 
         tracks = self.tracker.update_tracks(
-            tracks_input
+            tracks_input,
+            frame=frame
         )
+
 
         results = []
 
